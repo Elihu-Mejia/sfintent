@@ -2,7 +2,7 @@
 return function(synth, sched)
     local progression = {
         {root = 50, type = "major"}, -- C Major
-        {root = 67, type = "minor"},  -- G7
+        {root = 67, type = "major"},  -- G7
         {root = 62, type = "major"}, -- F Major
         {root = 70, type = "major"}  -- C Major
     }

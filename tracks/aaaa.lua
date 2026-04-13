@@ -7,7 +7,7 @@ return function(synth, sched)
     sched:set_effect(0, "chorus", math.random(20, 70))
     sched:set_adsr(0, math.random(0, 10), math.random(20, 50), math.random(30, 90))
 
-    local pattern = {2, 4, 2, 10, 7, 5, 2, 1, 7, 8, 0, 6, 4, 0, 0, 10}
+    local pattern = {12, 14, 12, 10, 7, 5, 2, 1, 7, 8, 0, 6, 4, 0, 0, 10}
     local step = 1
 
     while true do

@@ -13,12 +13,19 @@
 
 ## Prerequisites
 
-*   **Lua 5.4+** (includes development headers for C compilation).
+*   **Lua 5.4 or 5.5** (including development headers).
 *   **FluidSynth**: A software synthesizer based on the SoundFont 2 specifications.
 *   **C Compiler** (e.g., `gcc` or `clang`).
-*   **CoreAudio**: Currently configured for macOS (adjustable in `sfintent.c`).
+*   **Audio Driver**: Works with PulseAudio/ALSA (Linux) or CoreAudio (macOS).
 
 ## Installation
+
+1.  **Install dependencies (Ubuntu)**:
+
+```bash
+    sudo apt update
+    sudo apt install build-essential libfluidsynth-dev liblua5.4-dev pkg-config
+```
 
 1.  **Compile the C module**:
     ```bash

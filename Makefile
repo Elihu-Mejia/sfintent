@@ -1,25 +1,26 @@
-# Project settings
+CC = gcc
+
+# Detect OS
+UNAME_S := $(shell uname -s)
+
+# Common CFLAGS and LDFLAGS
+CFLAGS := -O2 -Wall -fPIC $(shell pkg-config --cflags lua5.5 fluidsynth || pkg-config --cflags lua5.4 fluidsynth)
+LDFLAGS := -shared $(shell pkg-config --libs fluidsynth)
+
+# macOS specific adjustments
+ifeq ($(UNAME_S),Darwin)
+    LDFLAGS += -undefined dynamic_lookup
+endif
+
 TARGET = sfintent.so
 SRC = sfintent.c
 
-# Compiler and flags
-CC = gcc
-CFLAGS = -O2 -Wall -fPIC $(shell pkg-config --cflags fluidsynth lua)
-LDFLAGS = -shared -undefined dynamic_lookup $(shell pkg-config --libs fluidsynth lua)
-
-# Default target
 all: $(TARGET)
 
-# Build the shared library
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LDFLAGS)
 
-# Clean build artifacts
 clean:
 	rm -f $(TARGET)
 
-# Helpful for testing
-test: $(TARGET)
-	lua -e 'local sf = require("sfintent"); print("Module loaded successfully: ", sf.init())'
-
-.PHONY: all clean test
+.PHONY: all clean

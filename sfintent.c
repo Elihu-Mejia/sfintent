@@ -42,7 +42,9 @@ static int l_sf_init(lua_State *L) {
     inst->settings = new_fluid_settings();
     if (!inst->settings) return luaL_error(L, "Failed to create FluidSynth settings");
 
+#ifdef __APPLE__
     fluid_settings_setstr(inst->settings, "audio.driver", "coreaudio");
+#endif
 
     inst->synth = new_fluid_synth(inst->settings);
     if (!inst->synth) return luaL_error(L, "Failed to create FluidSynth synthesizer");
@@ -50,7 +52,7 @@ static int l_sf_init(lua_State *L) {
     inst->adriver = new_fluid_audio_driver(inst->settings, inst->synth);
 
     if (!inst->adriver) {
-        return luaL_error(L, "Failed to initialize FluidSynth audio driver (CoreAudio)");
+        return luaL_error(L, "Failed to initialize FluidSynth audio driver");
     }
 
     return 1;

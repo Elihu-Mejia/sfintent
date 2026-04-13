@@ -26,7 +26,13 @@ local Scheduler = {
         maj7  = {0, 4, 7, 11},
         min7  = {0, 3, 7, 10},
         dom7  = {0, 4, 7, 10}
-    }
+    },
+    is_not_macos = (function ()
+        local p = assert(io.popen("uname"), "Can not read OS name")
+        local out = p:read("*l")
+        p:close()
+        return out ~= "Darwin"
+    end)(),
 }
 
 -- Helper to resolve a note in a scale (1-indexed)
@@ -135,9 +141,10 @@ function Scheduler:get_lfo_value(type, beats, min_val, max_val, phase)
     return min_val + (raw * (max_val - min_val))
 end
 
--- Helper to get file modification time on macOS
+-- Helper to get file modification time (Cross-platform)
 function Scheduler:get_mtime(path)
-    local p = io.popen("stat -f %m '" .. path .. "' 2>/dev/null")
+    local cmd = self.is_not_macos and "stat -c %Y" or "stat -f %m"
+    local p = io.popen(cmd .. " '" .. path .. "' 2>/dev/null")
     if not p then return 0 end
     local mtime = p:read("*a")
     p:close()
